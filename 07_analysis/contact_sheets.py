@@ -2,10 +2,15 @@
 # Error analysis, step 1: one contact sheet per segment for the largest model-vs-City disagreements, the repaired
 # (H3) examples, and a few well-predicted reference segments, so causes can be tagged by eye.
 # Each sheet shows up to 6 frames spread along the segment, cropped to the road band the model sees (the frozen strip,
-# x 10-60%, extended slightly ahead: rows 74-90%), so no burned-in GPS overlay, house numbers or plates at the curb.
-# Sheets are written under data/ (git-ignored): street imagery is never committed. Only this script is.
-# Usage (project root, pavement env):  python 07_analysis/contact_sheets.py [--top 20] [--per-seg 6]
-# Output: data/error_analysis/sheets/<nn>_<kind>_<seg_key>.jpg and data/error_analysis/tags.csv (a tagging template).
+# x 10-60%, extended slightly ahead: rows 74-90%). The crop removes the burned-in GPS overlay, but license plates of cars
+# ahead or parked at the curb can still appear, so sheets are written under data/ (git-ignored) and never committed.
+# The causes assigned by eye are committed as 07_analysis/tables/error_analysis_tags.csv (no imagery, no coordinates).
+# Usage (project root, pavement env):
+#   python 07_analysis/contact_sheets.py [--top 20] [--per-seg 6]   # sheets + a tagging template
+#   python 07_analysis/contact_sheets.py --figure                   # the report's error-example figure (Figure 7),
+#                                                                   # from frames chosen to show no plates or people
+# Output: data/error_analysis/sheets/<nn>_<kind>_<seg_key>.jpg, data/error_analysis/tags.csv,
+#         data/error_analysis/fig_error_examples.png (all git-ignored)
 
 import argparse
 from pathlib import Path
@@ -76,11 +81,55 @@ def sheet(rows, title_lines, out_path):
     return len(strips), missing
 
 
+# Figure 7: one frame per example (segment, distance before the segment end), checked by eye for plates and people
+EXAMPLES = [("SS-012302-PV1", 218, "Gold Coast Dr"), ("SS-012653-PV1", 38, "Greenford Dr"),
+            ("SS-022805-PV1", 40, "Reagan Rd"), ("SS-009671-PV1", 123, "E St")]
+FIG_ROWS = (0.76, 0.90)                                    # the sheet band without its top 4% (where the label sits)
+
+
+def compose_examples(strips, titles, out_path):
+    """stack road-band strips at column width (3.25 in) with a one-line title each"""
+    import matplotlib.pyplot as plt
+    fig, axs = plt.subplots(len(strips), 1, figsize=(3.25, 0.69 * len(strips)), gridspec_kw=dict(hspace=0.32))
+    for ax, im, t in zip(np.atleast_1d(axs), strips, titles):
+        ax.imshow(np.asarray(im)); ax.set_axis_off()
+        ax.set_title(t, loc="left", fontsize=6.3, pad=2, fontfamily="DejaVu Sans")
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", pad_inches=0.02, facecolor="white")
+    plt.close(fig)
+
+
+def figure():
+    oof = pd.read_csv(B / "ladder/frozen_mil/oof_predictions.csv").set_index("seg_key")
+    h3 = pd.read_csv(B / "ladder/frozen_mil/h3_stale_predictions.csv").set_index("seg_key")
+    frames = pd.concat([pd.read_csv(B / "trim30/frames.csv"), pd.read_csv(B / "trim30/stale_frames.csv")])
+    strips, titles = [], []
+    for i, (k, m, name) in enumerate(EXAMPLES):
+        f = frames[frames["seg_key"] == k]
+        r = f.iloc[(f["ahead_m"] - m).abs().argsort().iloc[0]]
+        im = Image.open(ROOT / r.file).convert("RGB")
+        w, h = im.size
+        c = im.crop((int(CROP["x0"] * w), int(FIG_ROWS[0] * h), int(CROP["x1"] * w), int(FIG_ROWS[1] * h)))
+        strips.append(c.resize((WIDTH, int(c.height * WIDTH / c.width)), Image.LANCZOS))
+        if k in h3.index:
+            p = h3.loc[k]; lab, img, met = p.pci23, p.images_4, p.metadata_2a
+        else:
+            p = oof.loc[k]; lab, img, met = p.pci23, p["street | 4 DINOv2 ridge"], p["street | 2b metadata boosting"]
+        titles.append(f"({'abcd'[i]}) {name}: City {lab:.0f}, images {img:.0f}, metadata {met:.0f}")
+        print(f"{name}: {r.file} ({r.ahead_m:.0f} m before the segment end)")
+    (OUT).mkdir(parents=True, exist_ok=True)
+    compose_examples(strips, titles, OUT / "fig_error_examples.png")
+    print(f"saved: {(OUT / 'fig_error_examples.png').relative_to(ROOT)} (git-ignored; check it for plates before use)")
+
+
 def main():
     ap = argparse.ArgumentParser(description="contact sheets for the error analysis (images stay under data/)")
     ap.add_argument("--top", type=int, default=20)
     ap.add_argument("--per-seg", type=int, default=6)
+    ap.add_argument("--figure", action="store_true", help="only build the report's error-example figure")
     a = ap.parse_args()
+    if a.figure:
+        figure()
+        return
     oof = pd.read_csv(B / "ladder/frozen_mil/oof_predictions.csv")
     h3 = pd.read_csv(B / "ladder/frozen_mil/h3_stale_predictions.csv")
     fr = pd.read_csv(B / "trim30/frames.csv")

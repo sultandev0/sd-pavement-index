@@ -1,0 +1,33 @@
+no,kind,seg_key,street,pci23,band,images,metadata,mil,frames,cause,note
+1,miss,SS-012653-PV1,GREENFORD DR,3.43,Failed,73.1,25.2,70.5,7,candidate unrecorded repair,"Smooth, uniform asphalt and crisp striping; no visible cracks; no repair on record"
+2,miss,SS-000554-PV1,27TH ST,98.88,Good,35.4,80.1,59.0,3,markings or intersection,"STOP legend in all three frames, with heavy tree shadow and parked cars"
+3,miss,SS-000605-PV1,28TH ST,96.21,Good,40.9,85.3,35.7,7,markings or intersection,"Arrows, STOP legends and a crosswalk inside the segment; a car ahead; a weedy median"
+4,miss,SS-003691-PV1,BAYARD ST,97.2,Good,51.6,84.5,48.3,8,markings or intersection,"Smooth asphalt for four frames, then cracked older pavement at the intersection (41 and 34 m)"
+5,miss,SS-020264-PV1,OCEAN BL,43.18,Poor,86.1,29.4,71.7,16,unclear,"Uniform surface without visible cracking: a surface treatment not on record, or distress too fine to see"
+6,miss,SS-008791-PV1,DAWES ST,14.47,Serious,51.3,32.4,49.3,8,severity compressed,"Cracking, patches and manholes visible throughout"
+7,miss,SS-024151-PV1,SAN RAMON DR,90.4,Good,54.5,68.3,63.7,3,label vs appearance,"Mottled, worn-looking seal coat with few cracks"
+8,miss,SS-022805-PV1,REAGAN RD,23.68,Serious,58.1,72.0,34.3,3,severity compressed,Block and transverse cracking and a pothole; a 2015 repair on record misleads the metadata
+9,miss,SS-009671-PV1,E ST,95.4,Good,62.7,78.5,100.0,23,shadow,Smooth asphalt under long palm shadows; dashboard reflection in shaded areas
+10,miss,SS-017955-PV1,MEADOWBROOK DR,10.83,Serious,43.4,21.6,21.3,9,severity compressed,"Heavy patching, filled potholes and raveling"
+11,miss,SS-024152-PV1,SAN RAMON DR,97.0,Good,65.0,68.3,94.0,4,label vs appearance,The same worn-looking seal coat as the neighboring block
+12,miss,SS-003301-PV1,B ST,81.53,Satisfactory,51.9,89.2,46.7,5,concrete (by eye),Light jointed slabs with one longitudinal crack; the joints may read as cracks
+13,miss,SS-028549-PV1,WESTBROOK AV,8.72,Failed,38.1,27.6,36.2,17,severity compressed,"Raveled, weathered surface with tire-track wear; STOP legend at 34 m"
+14,miss,SS-021674-PV1,PERSHING DR,55.12,Fair,84.1,52.0,65.4,18,candidate unrecorded repair,"Smooth asphalt and fresh-looking striping along a 6,208-ft segment seen in one lane"
+15,miss,SS-005005-PV1,BROOKHAVEN RD,82.71,Satisfactory,54.2,88.5,77.6,4,markings or intersection,STOP legend and the concrete intersection apron in three of four frames
+16,miss,SS-016202-PV1,LAW ST,9.24,Failed,37.0,34.3,20.2,18,concrete (by eye),Light jointed slabs with cracking and patches; both models rate it too high
+17,miss,SS-022800-PV1,REAGAN RD,32.23,Very Poor,59.5,72.0,54.5,3,severity compressed,Visible cracking and a patched pothole; the same 2015 repair record as SS-022805
+18,miss,SS-003300-PV1,B ST,81.13,Satisfactory,55.0,84.6,54.3,5,concrete (by eye),"Light jointed slabs, a manhole and tree shadows"
+19,miss,SS-008790-PV1,DAWES ST,30.66,Very Poor,56.4,32.4,39.1,7,shadow,Cracking and patches largely hidden under dappled tree shadow in four of six frames
+20,miss,SS-017388-PV1,MANZANA WY,7.62,Failed,33.1,21.5,31.2,34,severity compressed,"Raveled, weathered surface with little visible cracking"
+21,ref,SS-000532-PV1,26TH ST,98.4,Good,98.0,85.7,100.0,7,reference,"Smooth slabs that appear to be concrete, with parked cars and bins; predicted correctly"
+22,ref,SS-018666-PV1,MISSOURI ST,83.68,Satisfactory,84.1,89.1,78.4,19,reference,"Asphalt with one longitudinal crack, shadows and a STOP legend; predicted correctly"
+23,ref,SS-008281-PV1,CHICANO PARK BL,36.17,Very Poor,34.8,41.5,27.7,9,reference,"Extensive cracking, patches and worn striping; predicted correctly"
+24,ref,SS-000536-PV1,26TH ST,8.06,Failed,14.5,33.2,31.4,9,reference,Heavily cracked slabs that appear to be concrete; predicted correctly
+25,h3,SS-012302-PV1,GOLD COAST DR,5.2,,84.8,18.6,,,repair visible,"Fresh asphalt, new striping and bicycle markings"
+26,h3,SS-000607-PV1,28TH ST,77.53,,100.0,35.6,,,repair visible,Fresh dark asphalt and new striping; a car ahead in most frames
+27,h3,SS-013105-PV1,HARRISON AV,84.48,,66.2,82.7,,,not visibly resurfaced,"Patches, sealed cracks and utility paint marks; the recorded repair may have been localized (unverified)"
+28,h3,SS-006618-PV1,CASS ST,88.43,,70.0,80.1,,,shadow,Smooth surface with crisp markings; strong shadows and one nearly black frame
+29,h3,SS-010983-PV1,FELSPAR ST,73.3,,80.0,85.2,,,repair visible,Smooth surface under heavy shadow; both models rate it above its label
+30,h3,SS-018664-PV1,MISSOURI ST,70.11,,82.1,86.8,,,repair visible,Smooth surface under heavy shadow; both models rate it above its label
+31,h3,SS-016578-PV1,LISBON ST,71.25,,70.7,71.7,,,matches label,"Older surface with cracks and a patch, consistent with its label; repaired during the survey"
+32,h3,SS-016204-PV1,LAW ST,33.47,,96.7,35.3,,,repair visible,Fresh dark asphalt; the same street's block SS-016202 is concrete (sheet 16)
