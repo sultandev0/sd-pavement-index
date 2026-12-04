@@ -1,0 +1,47 @@
+MIL ROUND 2 (EXPLORATORY) | mil_round2.py d7add8db924d | ladder.py f3e15a48db18 | 173 segments, 64 streets | schemes: street, area
+grid: dropout [0.5, 0.6, 0.7] x weight decay [0.001, 0.01] x epochs [100, 200, 300, 400] | started 10:55
+   round 2 | street fold 1/5: dropout 0.6, weight decay 0.01, 100 epochs (inner MAE 16.73, 5 inner folds) | 4.6 min
+   round 2 | street fold 2/5: dropout 0.6, weight decay 0.001, 400 epochs (inner MAE 14.17, 5 inner folds) | 9.8 min
+   round 2 | street fold 3/5: dropout 0.7, weight decay 0.001, 300 epochs (inner MAE 13.17, 5 inner folds) | 16.2 min
+   round 2 | street fold 4/5: dropout 0.7, weight decay 0.01, 400 epochs (inner MAE 14.39, 5 inner folds) | 22.0 min
+   round 2 | street fold 5/5: dropout 0.6, weight decay 0.01, 400 epochs (inner MAE 15.79, 5 inner folds) | 27.5 min
+   round 2 | area fold 1/5: dropout 0.6, weight decay 0.01, 400 epochs (inner MAE 20.05, 4 inner folds) | 4.0 min
+   round 2 | area fold 2/5: dropout 0.5, weight decay 0.01, 400 epochs (inner MAE 20.96, 4 inner folds) | 8.1 min
+   round 2 | area fold 3/5: dropout 0.6, weight decay 0.01, 300 epochs (inner MAE 12.49, 4 inner folds) | 12.0 min
+   round 2 | area fold 4/5: dropout 0.7, weight decay 0.001, 400 epochs (inner MAE 17.49, 4 inner folds) | 17.0 min
+   round 2 | area fold 5/5: dropout 0.7, weight decay 0.001, 400 epochs (inner MAE 15.24, 4 inner folds) | 21.8 min
+
+CHECK (registered): round 2 reproduces round 1's inner MAE wherever round 1's choice is in the new grid
+   street: 2/2 reproduced
+     fold 1: dropout 0.5, weight decay 0.01, 100 epochs -> round 1 16.797 vs round 2 16.797 ok
+     fold 5: dropout 0.5, weight decay 0.001, 200 epochs -> round 1 16.793 vs round 2 16.793 ok
+   area: 3/3 reproduced
+     fold 1: dropout 0.5, weight decay 0.01, 200 epochs -> round 1 22.576 vs round 2 22.576 ok
+     fold 2: dropout 0.5, weight decay 0.01, 200 epochs -> round 1 22.327 vs round 2 22.327 ok
+     fold 3: dropout 0.5, weight decay 0.001, 200 epochs -> round 1 13.120 vs round 2 13.120 ok
+CHECK PASS
+
+=== MIL round 2 (EXPLORATORY) | leave-street-out
+  MIL round 2 (exploratory)      MAE  13.58 | RMSE  17.68 | Spearman  0.72 | within one band 0.79
+  round 1 (rung 5)               MAE  14.13 | RMSE  18.27 | Spearman  0.71 | within one band 0.81
+  images (rung 4)                MAE  13.22 | RMSE  17.38 | Spearman  0.75 | within one band 0.83
+  metadata boosting (rung 2b)    MAE  11.48 | RMSE  15.47 | Spearman  0.81 | within one band 0.83
+  difference: round 2 - round 1 (rung 5)            -0.55 (95% CI -1.56 to +0.56) -> no clear change
+  difference: round 2 - images (rung 4)             +0.36 (95% CI -1.44 to +2.39) -> comparable
+  difference: round 2 - metadata boosting (rung 2b)  +2.10 (95% CI -0.75 to +4.70) -> comparable
+  chosen per fold: do0.6/wd0.01/100ep, do0.6/wd0.001/400ep, do0.7/wd0.001/300ep, do0.7/wd0.01/400ep, do0.6/wd0.01/400ep
+  grid edge: dropout 0.7 in 2/5 folds, 400 epochs in 3/5 folds
+
+=== MIL round 2 (EXPLORATORY) | leave-area-out
+  MIL round 2 (exploratory)      MAE  17.33 | RMSE  21.94 | Spearman  0.64 | within one band 0.69
+  round 1 (rung 5)               MAE  16.91 | RMSE  21.70 | Spearman  0.67 | within one band 0.73
+  images (rung 4)                MAE  15.67 | RMSE  20.81 | Spearman  0.68 | within one band 0.74
+  metadata boosting (rung 2b)    MAE  14.43 | RMSE  19.90 | Spearman  0.67 | within one band 0.83
+  difference: round 2 - round 1 (rung 5)            +0.42 (95% CI -0.97 to +1.84) -> no clear change
+  difference: round 2 - images (rung 4)             +1.66 (95% CI -0.07 to +3.46) -> comparable
+  difference: round 2 - metadata boosting (rung 2b)  +2.90 (95% CI -0.21 to +5.85) -> comparable
+  chosen per fold: do0.6/wd0.01/400ep, do0.5/wd0.01/400ep, do0.6/wd0.01/300ep, do0.7/wd0.001/400ep, do0.7/wd0.001/400ep
+  grid edge: dropout 0.7 in 2/5 folds, 400 epochs in 4/5 folds
+
+finished 11:44 | saved: 06_optimization/logs/mil_round2_summary.csv, mil_round2_choices.csv, mil_round2_inner_mae.csv; data/modeling_4C/ladder/mil_round2/oof_predictions.csv
+EXPLORATORY: the registered rung 5 (14.1 / 16.9), Gate 2, H1 and H3 are unchanged (R4).
